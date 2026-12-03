@@ -11,6 +11,11 @@ j() { python3 -c "import json,sys; d=json.load(sys.stdin); r=d.get('result',d); 
 
 herdr status | grep -q "status: running" || { echo "Herdr is not running: start it with 'herdr' first."; exit 1; }
 
+# One team only: an old TRIVELA workspace with the same agent names would steal the work.
+if herdr workspace list | python3 -c "import json,sys; sys.exit(0 if any(w.get('label')=='TRIVELA' for w in json.load(sys.stdin)['result']['workspaces']) else 1)"; then
+  echo "A TRIVELA workspace already exists. Close it first (herdr workspace list, then herdr workspace close <id>)."; exit 1
+fi
+
 WS=$(herdr workspace create --label TRIVELA --cwd "$ROOT" --focus)
 P_COORD=$(echo "$WS" | j "r['root_pane']['pane_id']")
 P_DES=$(herdr pane split "$P_COORD" --direction right --ratio 0.62 --cwd "$ROOT" --no-focus | j "r['pane']['pane_id']")
