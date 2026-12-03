@@ -1,0 +1,31 @@
+/* TRIVELA design tokens: the "Cyan" redesign palette (candidate colourway 01,
+   preview-build values with greys tuned so small text passes 4.5:1).
+   Not the live site's colours; the redesign is still being chosen.
+   Use these only. There is no hover token: hover uses --accent-faint / --accent-dim or --line-strong. */
+:root {
+  --bg: #05080a;            /* page background */
+  --surface: #0c1317;       /* surface */
+  --raised: #111a1f;        /* raised panel / card */
+  --ink-hi: #f2f7f8;        /* main text */
+  --ink-mid: #a5acae;       /* muted text */
+  --ink-low: #949b9d;       /* more muted */
+  --ink-faint: #838a8c;     /* faintest text that still passes 4.5:1 */
+  --line: rgba(242,247,248,.09);
+  --line-strong: rgba(242,247,248,.19);
+  --control-border: rgba(242,247,248,.38);
+  --accent: #3df2ed;
+  --accent-dim: rgba(61,242,237,.35);
+  --accent-faint: rgba(61,242,237,.10);
+  --on-accent: #05080a;     /* text on an accent fill */
+  --loss-square: #34464f;   /* the one outcome swatch on record (e.g. an away-win/loss segment) */
+  --up: #34d399;            /* positive / ahead */
+  --warn: #fbbf24;          /* notes and caveats */
+  --neg: #f87171;           /* negative */
+  /* Type: the site bundles Geist Sans / Geist Mono / Archivo; this page is self-contained
+     (no font downloads), so it names them first and falls back to system fonts. */
+  --font-body: "Geist", "Geist Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-head: "Archivo Variable", "Archivo", "Geist", ui-sans-serif, system-ui, sans-serif;
+  /* Radius: 6 / 8 / 12 / 16 px and full pills. Spacing: 4 px steps. */
+  --r-md: 6px; --r-lg: 8px; --r-xl: 12px; --r-2xl: 16px; --space: 4px;
+}

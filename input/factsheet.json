@@ -1,0 +1,241 @@
+{
+  "match": "Arsenal vs Everton",
+  "kickoff": "2026-10-24T14:00Z",
+  "venue": {
+    "name": "Emirates Stadium",
+    "city": "London",
+    "country": "England"
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "label": "Arsenal win chance",
+      "value": 0.5076,
+      "kind": "prob",
+      "say_as": "51%",
+      "source": "TRIVELA forecast model epl-2026-v0 (10,000 simulated matches)"
+    },
+    {
+      "id": "F2",
+      "label": "Draw chance",
+      "value": 0.2435,
+      "kind": "prob",
+      "say_as": "24%",
+      "source": "TRIVELA forecast model epl-2026-v0 (10,000 simulated matches)"
+    },
+    {
+      "id": "F3",
+      "label": "Everton win chance",
+      "value": 0.2489,
+      "kind": "prob",
+      "say_as": "25%",
+      "source": "TRIVELA forecast model epl-2026-v0 (10,000 simulated matches)"
+    },
+    {
+      "id": "F4",
+      "label": "Arsenal expected goals",
+      "value": 1.63,
+      "kind": "goals",
+      "say_as": "1.63",
+      "source": "TRIVELA forecast model epl-2026-v0 (10,000 simulated matches)"
+    },
+    {
+      "id": "F5",
+      "label": "Everton expected goals",
+      "value": 1.045,
+      "kind": "goals",
+      "say_as": "1.05",
+      "source": "TRIVELA forecast model epl-2026-v0 (10,000 simulated matches)"
+    },
+    {
+      "id": "F6",
+      "label": "Both teams score chance",
+      "value": 0.5144,
+      "kind": "prob",
+      "say_as": "51%",
+      "source": "TRIVELA forecast model epl-2026-v0 (10,000 simulated matches)"
+    },
+    {
+      "id": "F7",
+      "label": "Three or more goals chance",
+      "value": 0.4968,
+      "kind": "prob",
+      "say_as": "50%",
+      "source": "TRIVELA forecast model epl-2026-v0 (10,000 simulated matches)"
+    },
+    {
+      "id": "F8",
+      "label": "Arsenal scores first chance",
+      "value": 0.5658,
+      "kind": "prob",
+      "say_as": "57%",
+      "source": "TRIVELA forecast model epl-2026-v0 (10,000 simulated matches)"
+    },
+    {
+      "id": "F9",
+      "label": "Everton scores first chance",
+      "value": 0.3642,
+      "kind": "prob",
+      "say_as": "36%",
+      "source": "TRIVELA forecast model epl-2026-v0 (10,000 simulated matches)"
+    },
+    {
+      "id": "F10",
+      "label": "No goals chance",
+      "value": 0.0701,
+      "kind": "prob",
+      "say_as": "7%",
+      "source": "TRIVELA forecast model epl-2026-v0 (10,000 simulated matches)"
+    },
+    {
+      "id": "F11",
+      "label": "Exact score 1-1 chance",
+      "value": 0.1178,
+      "kind": "prob",
+      "say_as": "12%",
+      "source": "TRIVELA forecast model epl-2026-v0 (10,000 simulated matches)"
+    },
+    {
+      "id": "F12",
+      "label": "Exact score 1-0 chance",
+      "value": 0.1162,
+      "kind": "prob",
+      "say_as": "12%",
+      "source": "TRIVELA forecast model epl-2026-v0 (10,000 simulated matches)"
+    },
+    {
+      "id": "F13",
+      "label": "Exact score 2-1 chance",
+      "value": 0.0933,
+      "kind": "prob",
+      "say_as": "9%",
+      "source": "TRIVELA forecast model epl-2026-v0 (10,000 simulated matches)"
+    },
+    {
+      "id": "F14",
+      "label": "Arsenal attack rating (1.00 = league average)",
+      "value": 1.049,
+      "kind": "rating",
+      "say_as": "1.05",
+      "source": "TRIVELA forecast model epl-2026-v0 (10,000 simulated matches)"
+    },
+    {
+      "id": "F15",
+      "label": "Arsenal defence rating (lower is better)",
+      "value": 0.871,
+      "kind": "rating",
+      "say_as": "0.87",
+      "source": "TRIVELA forecast model epl-2026-v0 (10,000 simulated matches)"
+    },
+    {
+      "id": "F16",
+      "label": "Everton attack rating (1.00 = league average)",
+      "value": 0.956,
+      "kind": "rating",
+      "say_as": "0.96",
+      "source": "TRIVELA forecast model epl-2026-v0 (10,000 simulated matches)"
+    },
+    {
+      "id": "F17",
+      "label": "Everton defence rating (lower is better)",
+      "value": 0.976,
+      "kind": "rating",
+      "say_as": "0.98",
+      "source": "TRIVELA forecast model epl-2026-v0 (10,000 simulated matches)"
+    },
+    {
+      "id": "F18",
+      "label": "League average goals per game",
+      "value": 1.423,
+      "kind": "goals",
+      "say_as": "1.42",
+      "source": "TRIVELA forecast model epl-2026-v0 (10,000 simulated matches)"
+    },
+    {
+      "id": "F19",
+      "label": "Simulated matches",
+      "value": 10000,
+      "kind": "count",
+      "say_as": "10000",
+      "source": "TRIVELA forecast model epl-2026-v0 (10,000 simulated matches)"
+    },
+    {
+      "id": "F20",
+      "label": "Arsenal wins in last five",
+      "value": 3,
+      "kind": "count",
+      "say_as": "3",
+      "source": "Last five league and cup results"
+    },
+    {
+      "id": "F21",
+      "label": "Arsenal goals scored in last five",
+      "value": 8,
+      "kind": "count",
+      "say_as": "8",
+      "source": "Last five league and cup results"
+    },
+    {
+      "id": "F22",
+      "label": "Arsenal goals conceded in last five",
+      "value": 6,
+      "kind": "count",
+      "say_as": "6",
+      "source": "Last five league and cup results"
+    },
+    {
+      "id": "F23",
+      "label": "Everton wins in last five",
+      "value": 2,
+      "kind": "count",
+      "say_as": "2",
+      "source": "Last five league and cup results"
+    },
+    {
+      "id": "F24",
+      "label": "Everton goals scored in last five",
+      "value": 4,
+      "kind": "count",
+      "say_as": "4",
+      "source": "Last five league and cup results"
+    },
+    {
+      "id": "F25",
+      "label": "Everton goals conceded in last five",
+      "value": 4,
+      "kind": "count",
+      "say_as": "4",
+      "source": "Last five league and cup results"
+    },
+    {
+      "id": "F26",
+      "label": "Arsenal wins in last 5 meetings",
+      "value": 3,
+      "kind": "count",
+      "say_as": "3",
+      "source": "Head to head"
+    },
+    {
+      "id": "F27",
+      "label": "Draws in last 5 meetings",
+      "value": 2,
+      "kind": "count",
+      "say_as": "2",
+      "source": "Head to head"
+    },
+    {
+      "id": "F28",
+      "label": "Everton wins in last 5 meetings",
+      "value": 0,
+      "kind": "count",
+      "say_as": "0",
+      "source": "Head to head"
+    }
+  ],
+  "notes": [
+    "Arsenal form, oldest to newest: L W W W D",
+    "Everton form, oldest to newest: D W W D L",
+    "Team sheets are not confirmed yet.",
+    "Injury and availability data is incomplete."
+  ]
+}
