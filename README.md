@@ -59,7 +59,18 @@ Boss ──request──► Coordinator ──writes──► board.md + tasks/<
 ## Results: team vs one prompt
 The same request plus the same data went once to a single AI ([baseline/](baseline/); ▇▇▇ there marks off-topic vocabulary masked by the checker). Full comparison: [comparison/COMPARISON.md](comparison/COMPARISON.md).
 
-_(table filled after the team run)_
+| | Single prompt (one Codex call) | TRIVELA team (5 agents) |
+|---|---|---|
+| Time to a first draft | 60 s | 11 min |
+| Tokens | 21,890 | ~31.7 M processed (96% cache reads) |
+| Numbers not traceable to the fact sheet | 2 | 0 |
+| Off-topic vocabulary | 12 | 0 |
+| Readability / page checks | 3 problems / 13 failed | PASS / PASS |
+| Review rounds | none | 4 (1 Reviewer send-back, 2 boss send-backs) |
+
+**What happened in the run (2026-12-03):** the team produced a first draft in 11 minutes. The Reviewer sent back round 1 over one off-topic word in an internal log. At the publish gate I said "not yet" twice. The first time I asked for 3:1 contrast on the outcome bar: the Designer fixed it with an existing token (Everton's segment went from 1.90:1 to 17.34:1), and the Reviewer added a contrast check. The second time I asked for 3:1 between adjacent segments as well. The Coordinator proved that was impossible with the current palette before sending anyone off to try, and proposed separating the segments instead. Round 4 passed and the page was published. The final page is [output/final/index.html](output/final/index.html); the team's own account, including what it got wrong, is [output/final/REPORT.md](output/final/REPORT.md).
+
+**Verdict:** the single prompt is fast and almost free, but it isn't publishable as is. The team is slow and costly, but everything it publishes is traceable, on-brand, reviewed and approved by the boss.
 
 ## Run it yourself
 Needs [Herdr](https://herdr.dev), Claude Code and the Codex CLI, all signed in.
@@ -67,7 +78,7 @@ Needs [Herdr](https://herdr.dev), Claude Code and the Codex CLI, all signed in.
 herdr                         # terminal 1: start Herdr
 bash scripts/start_team.sh    # terminal 2: builds the TRIVELA workspace with 5 agents
 ```
-Then paste [requests/01-matchday-preview.md](requests/01-matchday-preview.md) into the Coordinator pane. `bash scripts/reset.sh` archives a run and starts clean. The step-by-step guide is [RUN_DEMO.md](RUN_DEMO.md).
+Then paste [requests/01-matchday-preview.md](requests/01-matchday-preview.md) into the Coordinator pane. On first start, each Claude pane asks you to trust the folder, and Codex asks too; answer those prompts yourself. `bash scripts/reset.sh` archives a run and starts clean. The step-by-step guide is [RUN_DEMO.md](RUN_DEMO.md).
 
 ## Repo map
 ```

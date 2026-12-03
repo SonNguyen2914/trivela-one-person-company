@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRIVELA · Arsenal vs Everton preview</title>
+<meta name="description" content="TRIVELA match forecast: Arsenal vs Everton at Emirates Stadium. Win, draw and win chances, key numbers, form and head to head.">
+<style>
+/* Copied verbatim from design/tokens.css. Every colour below is a var(--...). */
+:root {
+  --bg: #05080a;            /* page background */
+  --surface: #0c1317;       /* surface */
+  --raised: #111a1f;        /* raised panel / card */
+  --ink-hi: #f2f7f8;        /* main text */
+  --ink-mid: #a5acae;       /* muted text */
+  --ink-low: #949b9d;       /* more muted */
+  --ink-faint: #838a8c;     /* faintest text that still passes 4.5:1 */
+  --line: rgba(242,247,248,.09);
+  --line-strong: rgba(242,247,248,.19);
+  --control-border: rgba(242,247,248,.38);
+  --accent: #3df2ed;
+  --accent-dim: rgba(61,242,237,.35);
+  --accent-faint: rgba(61,242,237,.10);
+  --on-accent: #05080a;     /* text on an accent fill */
+  --loss-square: #34464f;   /* the one outcome swatch on record (e.g. an away-win/loss segment) */
+  --up: #34d399;            /* positive / ahead */
+  --warn: #fbbf24;          /* notes and caveats */
+  --neg: #f87171;           /* negative */
+  --font-body: "Geist", "Geist Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-head: "Archivo Variable", "Archivo", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --r-md: 6px; --r-lg: 8px; --r-xl: 12px; --r-2xl: 16px; --space: 4px;
+}
+
+/* Team identity without club colours (club colours are a NOTES.md proposal):
+   Arsenal = accent, draw = ink-faint, Everton = ink-hi (every fill at least 3:1 on its card). */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-hi);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: calc(var(--space) * 4) calc(var(--space) * 4) calc(var(--space) * 10);
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; margin: 0; }
+h2 {
+  font-size: 13px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  font-weight: 600;
+  margin-bottom: calc(var(--space) * 3);
+}
+h3 { font-size: 16px; font-weight: 600; color: var(--ink-hi); }
+p { margin: 0; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-mid); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-2xl);
+  padding: calc(var(--space) * 5) calc(var(--space) * 4);
+}
+
+/* ---------- header ---------- */
+.brand {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: .16em;
+  color: var(--accent);
+  margin-bottom: calc(var(--space) * 3);
+}
+.match-title {
+  font-size: clamp(28px, 8vw, 44px);
+  font-weight: 800;
+  letter-spacing: -.01em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 calc(var(--space) * 3);
+}
+.match-title .vs { font-size: .5em; font-weight: 600; color: var(--ink-mid); }
+.swatch {
+  display: inline-block;
+  width: 12px; height: 12px;
+  border-radius: 3px;
+  margin-right: calc(var(--space) * 2);
+  vertical-align: middle;
+}
+.sw-home { background: var(--accent); }
+.sw-draw { background: var(--ink-faint); }
+.sw-away { background: var(--ink-hi); }
+.meta {
+  margin-top: calc(var(--space) * 3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 1) calc(var(--space) * 5);
+  color: var(--ink-mid);
+  font-size: 15px;
+}
+.meta dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.meta dd { margin: 0; }
+
+/* ---------- outlook (the one bar) ---------- */
+.outlook { border-color: var(--accent-dim); }
+.bar {
+  display: grid;
+  grid-template-columns: 51fr 24fr 25fr;  /* F1, F2, F3: fr splits the width left after the gaps, so the segments keep exact 51:24:25 */
+  gap: calc(var(--space) * 2);            /* round 3: 8 px of the card's --surface between segments, so no two fills touch;
+                                             equals the wide-screen .outcomes gap so each percent sits under its segment */
+  height: 20px;
+  margin-bottom: calc(var(--space) * 4);
+}
+.bar span { display: block; border-radius: 3px; }  /* each segment rounded on its own so the gaps read as deliberate */
+.seg-home { background: var(--accent); }
+.seg-draw { background: var(--ink-faint); }
+.seg-away { background: var(--ink-hi); }
+.outcomes {
+  list-style: none; margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;   /* phones: room for each number; wide screens match the bar */
+  gap: calc(var(--space) * 3);
+}
+.outcomes li { min-width: 0; }
+.outcomes .pct {
+  display: block;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(28px, 7.5vw, 48px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.outcomes .home .pct { color: var(--accent); }
+.outcomes .lbl { display: block; font-size: 14px; color: var(--ink-mid); margin-top: calc(var(--space) * 1); }
+.outcomes .draw, .outcomes .away { text-align: right; }
+.outcomes .away .pct { color: var(--ink-hi); }
+.outcomes .draw .pct { color: var(--ink-mid); }
+.takeaway {
+  margin-top: calc(var(--space) * 5);
+  padding-top: calc(var(--space) * 4);
+  border-top: 1px solid var(--line);
+  font-size: 17px;
+}
+.why {
+  margin: calc(var(--space) * 3) 0 0;
+  padding-left: calc(var(--space) * 5);
+  color: var(--ink-mid);
+}
+.why li + li { margin-top: calc(var(--space) * 1); }
+.why strong { color: var(--ink-hi); font-weight: 600; }
+
+/* ---------- key numbers ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: calc(var(--space) * 3);
+}
+.stat {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: calc(var(--space) * 4);
+}
+.stat h3 { font-size: 14px; color: var(--ink-mid); font-weight: 600; margin-bottom: calc(var(--space) * 3); }
+.pair { display: flex; justify-content: space-between; align-items: baseline; gap: calc(var(--space) * 3); }
+.pair + .pair { margin-top: calc(var(--space) * 2); }
+.big { font-family: var(--font-head); font-weight: 800; font-size: 28px; font-variant-numeric: tabular-nums; }
+.scores { list-style: none; margin: 0; padding: 0; }
+.scores li { display: flex; justify-content: space-between; align-items: baseline; padding: calc(var(--space) * 1) 0; }
+.scores li + li { border-top: 1px solid var(--line); }
+.scores .score { font-family: var(--font-mono); font-size: 18px; color: var(--ink-hi); }
+.scores .chance { font-family: var(--font-mono); color: var(--ink-mid); }
+.small { font-size: 14px; color: var(--ink-mid); margin-top: calc(var(--space) * 3); }
+
+/* ---------- form ---------- */
+.form-grid { display: grid; grid-template-columns: 1fr; gap: calc(var(--space) * 3); }
+.team-form h3 { display: flex; align-items: center; margin-bottom: calc(var(--space) * 2); }
+.summary { color: var(--ink-mid); font-size: 15px; margin-bottom: calc(var(--space) * 3); }
+.games { list-style: none; margin: 0; padding: 0; }
+.games li {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  padding: calc(var(--space) * 2) 0;
+  font-size: 15px;
+}
+.games li + li { border-top: 1px solid var(--line); }
+.res {
+  display: inline-grid; place-items: center;
+  width: 28px; height: 28px;
+  border-radius: var(--r-md);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--on-accent);
+}
+.res-w { background: var(--up); }
+.res-d { background: var(--ink-faint); }
+.res-l { background: var(--neg); }
+.games .opp { color: var(--ink-hi); }
+.games .where { color: var(--ink-mid); }
+.games .sc { font-family: var(--font-mono); color: var(--ink-hi); }
+.order-note { font-size: 13px; color: var(--ink-mid); margin-top: calc(var(--space) * 2); }
+
+/* ---------- preview text ---------- */
+.prose { max-width: 66ch; }
+.prose p + p { margin-top: calc(var(--space) * 4); }
+.prose h3 { margin: calc(var(--space) * 6) 0 calc(var(--space) * 3); }
+.prose h3:first-of-type { margin-top: 0; font-size: 20px; }
+.prose ul { margin: 0; padding-left: calc(var(--space) * 5); color: var(--ink-mid); }
+.prose li + li { margin-top: calc(var(--space) * 2); }
+.pending { color: var(--ink-mid); font-style: italic; }
+
+/* ---------- data note ---------- */
+.data-note { border-color: var(--line-strong); }
+.data-note p + p { margin-top: calc(var(--space) * 2); }
+.checks { color: var(--warn); font-weight: 600; }
+.footer-brand { font-family: var(--font-mono); font-size: 13px; color: var(--ink-mid); margin-top: calc(var(--space) * 4); }
+
+/* ---------- wider screens ---------- */
+@media (min-width: 720px) {
+  .page { padding-top: calc(var(--space) * 8); gap: calc(var(--space) * 5); }
+  .card { padding: calc(var(--space) * 7) calc(var(--space) * 8); }
+  .bar { height: 28px; }
+  .outcomes { grid-template-columns: 51fr 24fr 25fr; gap: calc(var(--space) * 2); }  /* F1, F2, F3 */
+  .stats { grid-template-columns: repeat(3, 1fr); }
+  .form-grid { grid-template-columns: 1fr 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header id="header" class="card">
+    <p class="brand">TRIVELA · MATCH FORECAST</p>
+    <h1 class="match-title">
+      <span><span class="swatch sw-home" aria-hidden="true"></span>Arsenal</span>
+      <span class="vs">vs</span>
+      <span><span class="swatch sw-away" aria-hidden="true"></span>Everton</span>
+    </h1>
+    <dl class="meta">
+      <dt>Kickoff</dt>
+      <dd><time datetime="2026-10-24T14:00Z">Saturday 24 October 2026 · 14:00 UTC</time></dd>
+      <dt>Venue</dt>
+      <dd>Emirates Stadium, London</dd>
+    </dl>
+  </header>
+
+  <section id="outlook" class="card outlook" aria-labelledby="outlook-h">
+    <h2 id="outlook-h">Match outlook</h2>
+    <div class="bar" role="img" aria-label="Arsenal win 51%, draw 24%, Everton win 25%">
+      <span class="seg-home"></span><span class="seg-draw"></span><span class="seg-away"></span>
+    </div>
+    <ul class="outcomes">
+      <li class="home"><span class="pct" data-fact="F1">51%</span><span class="lbl">Arsenal win</span></li>
+      <li class="draw"><span class="pct" data-fact="F2">24%</span><span class="lbl">Draw</span></li>
+      <li class="away"><span class="pct" data-fact="F3">25%</span><span class="lbl">Everton win</span></li>
+    </ul>
+    <p class="takeaway"><strong>Arsenal are more likely to win, but it is far from certain:</strong> a draw or an Everton win comes up in about half of the simulated matches.</p>
+    <ul class="why">
+      <li><strong>More goals expected:</strong> Arsenal <span data-fact="F4">1.63</span>, Everton <span data-fact="F5">1.05</span>.</li>
+      <li><strong>Unbeaten in the last 5 meetings:</strong> <span data-fact="F26">3</span> Arsenal wins, <span data-fact="F27">2</span> draws.</li>
+      <li><strong>Home side, better recent run:</strong> <span data-fact="F20">3</span> wins in Arsenal's last five.</li>
+    </ul>
+  </section>
+
+  <section id="key-numbers" class="card" aria-labelledby="key-h">
+    <h2 id="key-h">Key numbers</h2>
+    <div class="stats">
+      <div class="stat">
+        <h3>Expected goals</h3>
+        <div class="pair"><span><span class="swatch sw-home" aria-hidden="true"></span>Arsenal</span><span class="big" data-fact="F4">1.63</span></div>
+        <div class="pair"><span><span class="swatch sw-away" aria-hidden="true"></span>Everton</span><span class="big" data-fact="F5">1.05</span></div>
+      </div>
+      <div class="stat">
+        <h3>Both teams score</h3>
+        <div class="pair"><span class="muted">Chance</span><span class="big" data-fact="F6">51%</span></div>
+        <p class="small">Roughly a coin flip that both sides find the net.</p>
+      </div>
+      <div class="stat">
+        <h3>Most likely scores</h3>
+        <ul class="scores">
+          <li><span class="score">1-1</span><span class="chance" data-fact="F11">12%</span></li>
+          <li><span class="score">1-0</span><span class="chance" data-fact="F12">12%</span></li>
+          <li><span class="score">2-1</span><span class="chance" data-fact="F13">9%</span></li>
+        </ul>
+        <p class="small">Even the likeliest single score is a long way from sure.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="form" class="card" aria-labelledby="form-h">
+    <h2 id="form-h">Form and head to head</h2>
+    <div class="form-grid">
+      <div class="stat team-form">
+        <h3><span class="swatch sw-home" aria-hidden="true"></span>Arsenal · last five</h3>
+        <p class="summary"><span data-fact="F20">3</span> wins · scored <span data-fact="F21">8</span>, conceded <span data-fact="F22">6</span></p>
+        <ol class="games" reversed>
+          <li><span class="res res-d" aria-label="Draw">D</span><span><span class="where">at</span> <span class="opp">MUN</span></span><span class="sc">2-2</span></li>
+          <li><span class="res res-w" aria-label="Win">W</span><span><span class="where">at</span> <span class="opp">NFO</span></span><span class="sc">1-0</span></li>
+          <li><span class="res res-w" aria-label="Win">W</span><span><span class="where">vs</span> <span class="opp">LILL</span></span><span class="sc">3-0</span></li>
+          <li><span class="res res-w" aria-label="Win">W</span><span><span class="where">vs</span> <span class="opp">LEE</span></span><span class="sc">2-1</span></li>
+          <li><span class="res res-l" aria-label="Loss">L</span><span><span class="where">at</span> <span class="opp">BHA</span></span><span class="sc">0-3</span></li>
+        </ol>
+      </div>
+      <div class="stat team-form">
+        <h3><span class="swatch sw-away" aria-hidden="true"></span>Everton · last five</h3>
+        <p class="summary"><span data-fact="F23">2</span> wins · scored <span data-fact="F24">4</span>, conceded <span data-fact="F25">4</span></p>
+        <ol class="games" reversed>
+          <li><span class="res res-l" aria-label="Loss">L</span><span><span class="where">vs</span> <span class="opp">CHE</span></span><span class="sc">0-2</span></li>
+          <li><span class="res res-d" aria-label="Draw">D</span><span><span class="where">at</span> <span class="opp">HUL</span></span><span class="sc">2-2</span></li>
+          <li><span class="res res-w" aria-label="Win">W</span><span><span class="where">vs</span> <span class="opp">IPS</span></span><span class="sc">1-0</span></li>
+          <li><span class="res res-w" aria-label="Win">W</span><span><span class="where">vs</span> <span class="opp">WOL</span></span><span class="sc">1-0</span></li>
+          <li><span class="res res-d" aria-label="Draw">D</span><span><span class="where">at</span> <span class="opp">TOT</span></span><span class="sc">0-0</span></li>
+        </ol>
+      </div>
+      <div class="stat team-form">
+        <h3>Last 5 meetings</h3>
+        <p class="summary">Arsenal <span data-fact="F26">3</span> wins · <span data-fact="F27">2</span> draws · Everton <span data-fact="F28">0</span> wins</p>
+        <ol class="games" reversed>
+          <li><span class="res res-w" aria-label="Arsenal win">W</span><span class="opp">Arsenal v Everton</span><span class="sc">2-0</span></li>
+          <li><span class="res res-w" aria-label="Arsenal win">W</span><span class="opp">Everton v Arsenal</span><span class="sc">0-1</span></li>
+          <li><span class="res res-d" aria-label="Draw">D</span><span class="opp">Everton v Arsenal</span><span class="sc">1-1</span></li>
+          <li><span class="res res-d" aria-label="Draw">D</span><span class="opp">Arsenal v Everton</span><span class="sc">0-0</span></li>
+          <li><span class="res res-w" aria-label="Arsenal win">W</span><span class="opp">Arsenal v Everton</span><span class="sc">2-1</span></li>
+        </ol>
+      </div>
+    </div>
+    <p class="order-note">Newest first. Results are from Arsenal's point of view in the meetings list; scores read home side first.</p>
+  </section>
+
+  <section id="preview" class="card" aria-labelledby="preview-h">
+    <h2 id="preview-h">Preview</h2>
+    <div class="prose">
+      <!-- PREVIEW-COPY: rendered from output/docs/preview.md (Doc Lead) by tools/pull_preview.py -->
+      <h3>Arsenal favoured, but Everton can make this tight</h3>
+      <p>Arsenal are the more likely winners at Emirates Stadium, though the forecast leaves plenty of room for a close game.</p>
+      <p>Arsenal are given a <span data-fact="F1">51%</span> chance of winning. That is close to a coin flip plus a bit, not a prediction to treat as certain. Everton's <span data-fact="F3">25%</span> chance is real, while the draw sits at <span data-fact="F2">24%</span>. The model therefore sees a modest home advantage, with all three outcomes still live.</p>
+      <p>The expected-goals picture explains the lean. Arsenal are projected for <span data-fact="F4">1.63</span> goals. Everton's figure is <span data-fact="F5">1.05</span>. Arsenal's attack rating is <span data-fact="F14">1.05</span>, just above league average. That points to the hosts creating more, but not to a one-sided contest.</p>
+      <p>Arsenal's defence rating is <span data-fact="F15">0.87</span>, where lower is better. Everton's attack comes in at <span data-fact="F16">0.96</span>, with a defence rating of <span data-fact="F17">0.98</span>. Those numbers favour Arsenal at both ends, while Everton's attack remains close enough to trouble them.</p>
+      <p>Recent form adds support, with a warning. Arsenal have won three of their recent five games<span data-fact="F20"></span>, scoring eight goals<span data-fact="F21"></span> and conceding six<span data-fact="F22"></span>. Everton have won two<span data-fact="F23"></span>, scoring four<span data-fact="F24"></span> and conceding four<span data-fact="F25"></span>. Arsenal's run is stronger overall, yet the goals allowed show why confidence should stay measured. Everton have also shown they can keep matches controlled, even when their attack has produced less.</p>
+      <p>The model gives Arsenal a <span data-fact="F8">57%</span> chance to score first, while Everton are on <span data-fact="F9">36%</span>. That is another reason to expect the hosts to set the early direction. Still, both teams scoring is rated at <span data-fact="F6">51%</span>, and three or more goals at <span data-fact="F7">50%</span>. The most sensible read is a competitive match where a small moment may matter. A forecast can describe the balance; it cannot settle the result.</p>
+      <p>Team sheets are not confirmed, and availability data is incomplete. Those caveats matter because late changes can alter the balance, especially when the win chance is only modestly above even. Treat the numbers as a guide to the shape of the game, not a promise about the finish.</p>
+      <h3>What could change it</h3>
+      <ul>
+        <li>Confirmed team sheets or late availability news could shift the attacking and defensive balance.</li>
+        <li>Everton scoring early would challenge Arsenal's expected control and make the close probabilities more relevant.</li>
+        <li>Arsenal's recent defensive record could matter if Everton turn limited chances into a goal.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="data-note" class="card data-note" aria-labelledby="data-h">
+    <h2 id="data-h">About this forecast</h2>
+    <p>This is a forecast, not a promise. The chances come from <span data-fact="F19">10,000</span> simulated matches run by the TRIVELA forecast model, using each team's recent attack and defence.</p>
+    <p><span class="checks">Data checks:</span> team sheets not confirmed; availability incomplete.</p>
+    <p class="footer-brand">TRIVELA · football forecasts and team form</p>
+  </section>
+
+</main>
+</body>
+</html>
