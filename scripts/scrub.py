@@ -19,7 +19,7 @@ ALLOWED_KEYS = {
     "away_attack", "away_defence", "data_quality", "TEAM_DATA_FRESH", "PLAYER_DATA_FRESH", "AVAILABILITY_COMPLETE",
     "LINEUP_CONFIRMED", "GOALKEEPER_CONFIRMED",
 }
-CODE_LIKE = re.compile(r"^[A-Z0-9]{2,}-[A-Z0-9-]{6,}$")  # long exchange-style identifiers never belong here
+CODE_LIKE = re.compile(r"^[A-Z0-9]{2,}-[A-Z0-9-]{6,}$")  # long code-like identifiers never belong here
 
 
 def team(t):
