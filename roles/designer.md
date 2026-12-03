@@ -19,6 +19,7 @@ Design and build the public match preview page: one self-contained `index.html` 
 - Sections, each a `<section>` (or `<header>`) with these ids in this order: `header`, `outlook`, `key-numbers`, `form`, `preview`, `data-note`. They hold: header (teams, kickoff, venue) → match outlook (win/draw/win bar) → key numbers (expected goals, both teams score, likely scores) → form and head to head → the Doc Lead's preview text → a data note (forecast from 10,000 simulated matches; team sheets not confirmed).
 - Every number is from the fact sheet. Text contrast is at least 4.5:1, it works at 375 px wide, and the heading order is semantic.
 - Only tokens from `design/tokens.css`: copy its `:root` block into the page's `<style>`, then use `var(--...)` everywhere. No other colour literals. The page title is "TRIVELA · Arsenal vs Everton preview".
+- No club crests, logos or images: team colour swatches are fine. Call the data-quality flags "data checks" (e.g. "Data checks: team sheets not confirmed; availability incomplete") without explaining what they control.
 - Card-face or layout changes outside the brief go in NOTES.md as **proposals**, not into the page.
 
 ## Before you mark done

@@ -2,9 +2,9 @@
 """Fail if any off-topic word appears in the given files (whole words, any case).
 
 TRIVELA's public content is about football forecasts and team form only.
-The list of words this team never publishes is kept as salted hashes, so the
-public repo doesn't print those words itself. Single words and two-word
-phrases are checked.
+This is an off-topic vocabulary check. The word list is stored as hashes only
+so this file doesn't read like the topics it rules out; it is not secret.
+Single words and two-word phrases are checked.
 
 usage: python3 scripts/banned_words.py <file-or-dir> [...]
 exit 0 = clean, exit 1 = off-topic words found (printed as file:row: word)

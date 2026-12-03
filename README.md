@@ -57,7 +57,7 @@ Boss ──request──► Coordinator ──writes──► board.md + tasks/<
 `input/match.json` is a **frozen, scrubbed copy** of one saved TRIVELA forecast (Arsenal vs Everton, 24 Oct 2026). [`scripts/scrub.py`](scripts/scrub.py) copies only whitelisted fields, then audits the result and fails if anything outside the forecast and team form survives. [`scripts/factsheet.py`](scripts/factsheet.py) gives every publishable number an id (F1–F28). Nothing is fetched live.
 
 ## Results: team vs one prompt
-The same request plus the same data went once to a single AI ([baseline/](baseline/)). Full comparison: [comparison/COMPARISON.md](comparison/COMPARISON.md).
+The same request plus the same data went once to a single AI ([baseline/](baseline/); ▇▇▇ there marks off-topic vocabulary masked by the checker). Full comparison: [comparison/COMPARISON.md](comparison/COMPARISON.md).
 
 _(table filled after the team run)_
 

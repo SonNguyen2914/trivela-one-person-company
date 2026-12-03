@@ -7,7 +7,7 @@
 ## Each run (about 15–25 minutes)
 1. Start screen recording.
 2. Open a terminal and run `herdr` (or open the Herdr app). Leave it open.
-3. In a second terminal: `cd ~/dev/cs4680-course/trivela-one-person-company && bash scripts/start_team.sh`
+3. In a second terminal: go to the repo folder and run `bash scripts/start_team.sh`
    It builds the TRIVELA workspace with five panes. Each agent reads its role and replies with its job.
 4. Click the Coordinator pane (left) and paste the request from `requests/01-matchday-preview.md`.
 5. Watch: board.md fills, the Storage Manager says ok/hold, the Doc Lead (Codex) and Designer (Claude) work, then the Reviewer (Codex) checks and sends work back. The fixes land and the Reviewer passes.
