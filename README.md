@@ -2,7 +2,7 @@
 
 CS 4680 Prompt Engineering · Assignment 5 (Your One-Person Company) · Nam Son Nguyen
 
-**Demo video:** _(link after recording)_
+**Demo video:** https://youtu.be/ZvO8hRJOVdA
 
 ## The scenario
 TRIVELA is my football forecasting project: a model simulates each match 10,000 times and publishes win, draw and loss chances, expected goals and team ratings. It really is a one-person company. I am the boss, and I already run it through a coordinator AI that leads several long-running AI role agents.
